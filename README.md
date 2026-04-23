@@ -3,7 +3,7 @@
 A fully responsive Invoice Management Application built with React, based on the provided Figma design.
 
 ## 🌐 Live URL
-https://your-vercel-url.vercel.app
+invoice-app-ten-beryl.vercel.app
 
 ## 📁 GitHub Repository
 https://github.com/chase-263/invoice-app
