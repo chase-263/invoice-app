@@ -1,70 +1,110 @@
-# Getting Started with Create React App
+# Invoice Management App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A fully responsive Invoice Management Application built with React, based on the provided Figma design.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Setup Instructions
 
-### `npm start`
+### Prerequisites
+- Node.js (v16 or higher)
+- npm
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Installation
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. Clone the repository:
+   git clone <your-github-repo-url>
+   cd invoice-app
 
-### `npm test`
+2. Install dependencies:
+   npm install
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+3. Start the development server:
+   npm start
 
-### `npm run build`
+4. Open your browser at:
+   http://localhost:3000
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Production Build
+   npm run build
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🏗️ Architecture Explanation
 
-### `npm run eject`
+### Tech Stack
+- **React** (Create React App) — UI framework
+- **LocalStorage** — Data persistence across sessions
+- **CSS Custom Properties** — Theming system (light/dark mode)
+- **League Spartan** — Typography (Google Fonts)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Component Structure
+src/
+├── components/
+│   ├── Header.jsx          # Sidebar/top nav with theme toggle
+│   ├── InvoiceList.jsx     # Main list page with filter
+│   ├── InvoiceDetail.jsx   # Full invoice detail view
+│   ├── InvoiceForm.jsx     # Create & edit form (slide-in panel)
+│   ├── StatusBadge.jsx     # Reusable status pill component
+│   ├── FilterBar.jsx       # Checkbox filter dropdown
+│   ├── DeleteModal.jsx     # Confirmation modal
+│   └── EmptyState.jsx      # Empty list illustration
+├── context/
+│   └── ThemeContext.jsx    # Global light/dark theme provider
+├── hooks/
+│   └── useInvoices.js      # All CRUD logic + LocalStorage sync
+├── utils/
+│   └── helpers.js          # Date, currency, ID helpers
+├── data/
+│   └── sampleData.js       # Pre-loaded sample invoices
+└── styles/
+└── global.css          # All styles + CSS design tokens
+### Data Flow
+- `useInvoices` hook manages all invoice state
+- State is synced to `localStorage` on every change
+- `ThemeContext` provides theme to all components
+- `App.jsx` controls view routing (list → detail → form)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## ⚖️ Trade-offs
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. **No routing library** — Used simple `useState` for view management instead of React Router to keep the project lightweight and focused on React fundamentals.
 
-## Learn More
+2. **CSS over Tailwind/CSS Modules** — Used a single `global.css` with CSS custom properties for theming. This makes the design system easy to see in one place but means class names are global.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+3. **LocalStorage over IndexedDB** — LocalStorage is simpler and sufficient for this app's data size. IndexedDB would be better for large datasets or offline-first apps.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+4. **Create React App** — Chosen for simplicity and zero config. Vite would offer faster builds in production.
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## ♿ Accessibility Notes
 
-### Analyzing the Bundle Size
+- All form fields use proper `<label>` elements with `htmlFor`
+- All buttons use `<button>` elements (never `<div>` or `<a>`)
+- Delete modal:
+  - Focus is trapped inside while open
+  - Closes on `ESC` key
+  - Uses `role="dialog"` and `aria-modal="true"`
+  - `aria-labelledby` and `aria-describedby` for screen readers
+- Status badges use `role="status"`
+- Empty state uses `aria-live="polite"`
+- Invoice list uses `aria-label` on the `<ul>`
+- Each invoice card has descriptive `aria-label`
+- Theme toggle has `aria-label` describing the action
+- Color contrast meets WCAG AA in both light and dark modes
+- Keyboard navigable throughout
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## 🌟 Improvements Beyond Requirements
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. **Send Invoice** — Draft invoices can be sent (status → Pending) directly from the detail view
+2. **Edit restriction** — Paid invoices cannot be edited (Edit button hidden)
+3. **Auto-calculated totals** — Item totals and invoice grand total update in real-time as you type
+4. **Payment due auto-calculation** — Due date is automatically calculated from invoice date + payment terms
+5. **Random ID generation** — New invoices get a unique 2-letter + 4-number ID matching the Figma format
+6. **Responsive subtitle** — Shows shorter text on mobile ("7 invoices") vs desktop ("There are 7 total invoices")
+7. **Hover states** — All interactive elements (cards, buttons, inputs, filters) have visible hover states
+8. **Form focus management** — First input is auto-focused when form opens
