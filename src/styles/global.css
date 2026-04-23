@@ -1281,3 +1281,42 @@ button {
   margin: 0;
 }
 
+/* ===== MOBILE FORM FIX ===== */
+@media (max-width: 767px) {
+  .form-panel {
+    left: 0;
+    top: 72px;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    overflow-x: hidden;
+  }
+
+  .form-inner {
+    padding: 24px 24px 100px;
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  .form-title {
+    font-size: 20px;
+    margin-bottom: 32px;
+  }
+
+  /* Stack all 3-column rows to single column on mobile */
+  .form-row-3 {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Stack 2-column rows to single column on mobile */
+  .form-row-2 {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Full width inputs */
+  .form-panel
+
