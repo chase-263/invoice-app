@@ -1282,6 +1282,7 @@ button {
 }
 
 /* ===== MOBILE FORM FIX ===== */
+/* ===== MOBILE FORM FIX ===== */
 @media (max-width: 767px) {
   .form-panel {
     left: 0;
@@ -1318,5 +1319,113 @@ button {
   }
 
   /* Full width inputs */
-  .form-panel
+  .form-panel input,
+  .form-panel select,
+  .form-panel textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
 
+  /* Item rows on mobile */
+  .item-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 16px;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 16px;
+  }
+
+  .item-name-group {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .item-qty-group {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .item-price-group {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .item-total-group {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    align-items: center;
+  }
+
+  .item-delete-btn {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    align-self: center;
+  }
+
+  .mobile-only-label {
+    display: flex !important;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    margin-bottom: 6px;
+  }
+
+  .items-header {
+    display: none;
+  }
+
+  /* Form actions fixed at bottom */
+  .form-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 20px 24px;
+    background-color: var(--color-surface);
+    box-shadow: 0px -4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    z-index: 200;
+  }
+
+  [data-theme='dark'] .form-actions {
+    background-color: #1E2139;
+  }
+
+  .form-actions-right {
+    display: flex;
+    gap: 8px;
+  }
+
+  .form-actions .btn {
+    font-size: 13px;
+    padding: 16px 18px;
+  }
+
+  /* Section titles */
+  .form-section-title {
+    font-size: 12px;
+  }
+
+  /* Fix overflow on whole page */
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Extra small screens 320px */
+@media (max-width: 375px) {
+  .form-inner {
+    padding: 20px 16px 100px;
+  }
+
+  .form-actions .btn {
+    font-size: 12px;
+    padding: 14px 12px;
+  }
+}
